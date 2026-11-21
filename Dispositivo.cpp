@@ -5,16 +5,16 @@
 #include "Dispositivo.h"
 
 Dispositivo::Dispositivo() {
-    cout << "Dispositivo "<< id <<" criado" << endl;
+    //cout << "Dispositivo "<< id <<" criado" << endl;
 }
 
 Dispositivo::Dispositivo(int p_int, string p_localizacao):
     id(p_int), localizacao(p_localizacao) {
-    cout << "Dispositivo "<< id <<" criado" << endl;
+    //cout << "Dispositivo "<< id <<" criado" << endl;
 }
 
 Dispositivo::~Dispositivo() {
-    cout << "Dispositivo "<< id <<" Destruido" << endl;
+    //cout << "Dispositivo "<< id <<" Destruido" << endl;
 }
 
 void Dispositivo::exibirDados() {
@@ -24,6 +24,13 @@ void Dispositivo::exibirDados() {
     else {cout << "\tAtivo: false" << endl;}
 }
 
-int Dispositivo::getId() const {
-    return id;
-}
+int Dispositivo::getId() const {return id;}
+string Dispositivo::getLocalizacao() const {return localizacao;}
+void Dispositivo::setId(int p_id) {id = p_id;}
+void Dispositivo::setLocalizacao(string p_localizacao) {localizacao = p_localizacao;}
+
+bool Dispositivo::getAtivo() const {return ativo;}
+
+void Dispositivo::setAtivoOn() {ativo = true;}
+
+void Dispositivo::setAtivoOff() {ativo = false;}

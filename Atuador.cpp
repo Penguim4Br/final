@@ -6,19 +6,24 @@
 #include "Sensores.h"
 
 Atuador::Atuador() {
-    cout << "Atuador "<< id <<"  criado" << endl;
+    //cout << "Atuador "<< id <<"  criado" << endl;
 }
 
 Atuador::Atuador(int p_id, string p_localizacao):
     Dispositivo(p_id,p_localizacao)
 {
-    cout << "Atuador "<< id <<" criado" << endl;
+    //cout << "Atuador "<< id <<" criado" << endl;
 }
 
 Atuador::~Atuador() {
-    cout << "Atuador "<< id <<" destruido" << endl;
+    //cout << "Atuador "<< id <<" destruido" << endl;
 }
 
 void Atuador::exibirDados() {
     Dispositivo::exibirDados();
 }
+
+float Atuador::getPotencia() const {return potencia;}
+void Atuador::setPotencia(float p_potencia) {potencia = p_potencia;}
+bool Atuador::setLigado(bool p_ligado) {ligado = p_ligado;}
+bool Atuador::getLigado() {return ligado;}

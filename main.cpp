@@ -2,6 +2,7 @@
 
 #include "Dispositivo.h"
 #include "Gateway.h"
+#include "OrdemServico.h"
 
 int main()
 {
@@ -24,17 +25,19 @@ int main()
     };
 
 
-    for (int i=0;i<std::size(temperatura);i++) {
+    for (int i=0;i<size(temperatura);i++) {
         itajai.adicionarDispositivo(temperatura[i]);
     }
-    for (int i=0;i<std::size(corrente);i++) {
+    for (int i=0;i<size(corrente);i++) {
         itajai.adicionarDispositivo(corrente[i]);
     }
-    for (int i=0;i<std::size(atuador);i++) {
+    for (int i=0;i<size(atuador);i++) {
         itajai.adicionarDispositivo(atuador[i]);
     }
 
     itajai.exibirDados(13);
 
+    Data hoje{1,10,2003};
+    hoje.exibirData();
     return 0;
 }

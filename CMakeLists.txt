@@ -11,4 +11,9 @@ add_executable(final main.cpp
         SensorCorrente.cpp
         Atuador.cpp
         Gateway.cpp
-        Gateway.h)
+        Gateway.h
+        Tecnico.cpp
+        Tecnico.h
+        OrdemServico.cpp
+        OrdemServico.h
+        Data.cpp)

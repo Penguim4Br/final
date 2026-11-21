@@ -5,7 +5,7 @@
 #include "Gateway.h"
 
 Gateway::Gateway() {
-    cout << "Gateway criado" << endl;
+    //cout << "Gateway criado" << endl;
 }
 
 Gateway::Gateway(string p_nome, string p_localizacao) {
@@ -14,7 +14,7 @@ Gateway::Gateway(string p_nome, string p_localizacao) {
             dispositivos[i] = nullptr;
         }
     }
-    cout << "Gateway criado" << endl;
+    //cout << "Gateway criado" << endl;
 }
 
 Gateway::~Gateway() {
@@ -22,7 +22,7 @@ Gateway::~Gateway() {
         delete dispositivos[i];
         dispositivos[i] = nullptr;
     }
-    cout << "Gateway Destruido" << endl;
+    //cout << "Gateway Destruido" << endl;
 }
 
 bool Gateway::adicionarDispositivo(Dispositivo* p_dispositivo) {

@@ -22,6 +22,14 @@ public:
 
     virtual void exibirDados();
     int getId() const;
+    void setId(int p_id);
+
+    string getLocalizacao() const;
+    void setLocalizacao(string p_localizacao);
+
+    bool getAtivo() const;
+    void setAtivoOn();
+    void setAtivoOff();
 };
 
 

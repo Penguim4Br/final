@@ -5,19 +5,25 @@
 #include "Sensores.h"
 
 SensorCorrente::SensorCorrente() {
-    cout << "Sensor de Corrente "<< id <<"  criado" << endl;
+    //cout << "Sensor de Corrente "<< id <<"  criado" << endl;
 }
 
 SensorCorrente::SensorCorrente(int p_id, string p_localizacao):
     Dispositivo(p_id,p_localizacao)
 {
-    cout << "Sensor de Corrente "<< id <<" criado" << endl;
+    //cout << "Sensor de Corrente "<< id <<" criado" << endl;
 }
 
 SensorCorrente::~SensorCorrente() {
-    cout << "Sensor de Corrente "<< id <<" destruido" << endl;
+    //cout << "Sensor de Corrente "<< id <<" destruido" << endl;
 }
 
 void SensorCorrente::exibirDados() {
     Dispositivo::exibirDados();
 }
+
+float SensorCorrente::getFaixaMedicao() const {return faixaMedicao;}
+void SensorCorrente::setFaixaMedicao(float p_faixaMedicao) {faixaMedicao = p_faixaMedicao;}
+
+bool SensorCorrente::setCorrenteAlt(bool p_corrente) {correnteAlt = p_corrente;}
+bool SensorCorrente::getCorrenteAlt() {return correnteAlt;}
