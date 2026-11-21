@@ -1,0 +1,38 @@
+//
+// Created by Adriel on 21/11/2026.
+//
+
+#include "OrdemServico.h"
+Data::Data() {}
+Data::Data(int p_dia, int p_mes, int p_ano):
+    dia(p_dia), mes(p_mes), ano(p_ano) {}
+Data::~Data() {}
+
+int Data::getDia() const {return dia;}
+int Data::getMes() const {return mes;}
+int Data::getAno() const {return ano;}
+void Data::setDia(int p_dia) {dia = p_dia;}
+void Data::setMes(int p_mes) {mes = p_mes;}
+void Data::setAno(int p_ano) {ano = p_ano;}
+
+string Data::getData() {
+    string textoDia = "";
+    string textoMes = "";
+
+    if (dia < 10) {
+        textoDia = "0" + to_string(dia);
+    } else {
+        textoDia = to_string(dia);
+    }
+    if (mes < 10) {
+        textoMes = "0" + to_string(mes);
+    } else {
+        textoMes = to_string(mes);
+    }
+
+    return textoDia + '/' + textoMes + '/' + to_string(ano);
+}
+
+void Data::exibirData() {
+    cout<<getData()<<endl;
+}
