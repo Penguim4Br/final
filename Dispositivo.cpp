@@ -1,0 +1,29 @@
+//
+// Created by Adriel on 20/11/2026.
+//
+
+#include "Dispositivo.h"
+
+Dispositivo::Dispositivo() {
+    cout << "Dispositivo "<< id <<" criado" << endl;
+}
+
+Dispositivo::Dispositivo(int p_int, string p_localizacao):
+    id(p_int), localizacao(p_localizacao) {
+    cout << "Dispositivo "<< id <<" criado" << endl;
+}
+
+Dispositivo::~Dispositivo() {
+    cout << "Dispositivo "<< id <<" Destruido" << endl;
+}
+
+void Dispositivo::exibirDados() {
+    cout << "ID: " << id
+    << "\tLocalizacao: " << localizacao;
+    if (ativo) {cout << "\tAtivo: true" << endl;}
+    else {cout << "\tAtivo: false" << endl;}
+}
+
+int Dispositivo::getId() const {
+    return id;
+}
