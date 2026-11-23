@@ -4,33 +4,9 @@
 
 #ifndef FINAL_ORDEMSERVICO_H
 #define FINAL_ORDEMSERVICO_H
+#include "Data.h"
 #include "Dispositivo.h"
 #include "Tecnico.h"
-
-class Data {
-private:
-    int dia{};
-    int mes{};
-    int ano{};
-
-public:
-    Data();
-    Data(int p_dia, int p_mes, int p_ano);
-    ~Data();
-
-    int getDia() const;
-    void setDia(int p_dia);
-
-    int getMes() const;
-    void setMes(int p_mes);
-
-    int getAno() const;
-    void setAno(int p_ano);
-
-    string getData();
-
-    void exibirData();
-};
 
 class OrdemServico {
 private:

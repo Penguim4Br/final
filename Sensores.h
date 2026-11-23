@@ -7,11 +7,16 @@
 
 #include "Dispositivo.h"
 
+#define CELSIUS "ºC"
+#define FAHRENHEIT "ºF"
+#define LIMITE_PADRAO 90
+
 class SensorTemperatura: public Dispositivo
 {
 private:
-    string unidade;
-    float limiteAlerta;
+    string unidade{CELSIUS};
+    float limiteAlerta{LIMITE_PADRAO};
+    float temperatura{0};
 
 public:
     SensorTemperatura();
@@ -30,7 +35,7 @@ public:
 class SensorCorrente: public Dispositivo
 {
 private:
-    float faixaMedicao;
+    float faixaMedicao{0};
     bool correnteAlt{false};
 
 public:
@@ -51,7 +56,7 @@ class Atuador: public Dispositivo
 {
 private:
     bool ligado{true};
-    float potencia;
+    float potencia{0};
 
 public:
     Atuador();

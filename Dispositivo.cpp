@@ -20,8 +20,12 @@ Dispositivo::~Dispositivo() {
 void Dispositivo::exibirDados() {
     cout << "ID: " << id
     << "\tLocalizacao: " << localizacao;
-    if (ativo) {cout << "\tAtivo: true" << endl;}
-    else {cout << "\tAtivo: false" << endl;}
+
+    if (ativo) {
+        cout << "\tAtivo: true" << endl;
+    } else {
+        cout << "\tAtivo: false" << endl;
+    }
 }
 
 int Dispositivo::getId() const {return id;}
@@ -30,7 +34,5 @@ void Dispositivo::setId(int p_id) {id = p_id;}
 void Dispositivo::setLocalizacao(string p_localizacao) {localizacao = p_localizacao;}
 
 bool Dispositivo::getAtivo() const {return ativo;}
-
 void Dispositivo::setAtivoOn() {ativo = true;}
-
 void Dispositivo::setAtivoOff() {ativo = false;}

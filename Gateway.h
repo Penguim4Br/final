@@ -8,13 +8,20 @@
 #include "Sensores.h"
 
 #define MAX_DISPOSITIVOS 30
+#define MAX_TEMPERATURAS 10
+#define MAX_CORRENTE 10
+#define MAX_ATUADOR 10
 
 class Gateway {
 private:
     string nome;
     string localizacao;
     Dispositivo* dispositivos[MAX_DISPOSITIVOS];
-    int contador=0;
+    int QtdDispositivos=0;
+
+    int contarTemperatura=0;
+    int contarCorrente=0;
+    int contarAtuador=0;
 
 public:
     Gateway();
@@ -22,9 +29,24 @@ public:
     ~Gateway();
 
     bool adicionarDispositivo(Dispositivo* p_dispositivo);
-    Dispositivo* buscarPorId(int id) const;
+
+    Dispositivo* getDispositivo(int id) const;
+
+
+
     bool removerDispositivo(int p_id);
-    void exibirDados(int p_id);
+    void exibirDados();
+
+    string getNome() const;
+    string getLocalizacao() const;
+
+    void setNome(string p_nome);
+    void setLocalizacao(string p_localizacao);
+
+    int getQtdDispositivos() const;
+    int getContarTemperatura() const;
+    int getContarCorrente() const;
+    int getContarAtuador() const;
 };
 
 

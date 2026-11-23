@@ -6,7 +6,7 @@
 
 int main()
 {
-    Gateway itajai("Gateway","SUBESTACAO-NORTE");
+    Gateway gateway("SUBESTACAO-NORTE","Zona Industrial, Itajaí/SC");
     SensorTemperatura* temperatura[] = {
         new SensorTemperatura(01,"Sala 1"),
         new SensorTemperatura(02,"Sala 1"),
@@ -26,17 +26,22 @@ int main()
 
 
     for (int i=0;i<size(temperatura);i++) {
-        itajai.adicionarDispositivo(temperatura[i]);
+        gateway.adicionarDispositivo(temperatura[i]);
     }
     for (int i=0;i<size(corrente);i++) {
-        itajai.adicionarDispositivo(corrente[i]);
+        gateway.adicionarDispositivo(corrente[i]);
     }
     for (int i=0;i<size(atuador);i++) {
-        itajai.adicionarDispositivo(atuador[i]);
+        gateway.adicionarDispositivo(atuador[i]);
     }
 
-    itajai.exibirDados(13);
 
+    gateway.exibirDados();
+    gateway.getDispositivo(14)->setAtivoOn();
+    gateway.exibirDados();
+    cout << gateway.getContarTemperatura() << endl;
+    cout << gateway.getContarCorrente()<< endl;
+    cout << gateway.getContarAtuador()<< endl;
     Data hoje{1,10,2003};
     hoje.exibirData();
     return 0;
