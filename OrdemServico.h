@@ -8,18 +8,31 @@
 #include "Dispositivo.h"
 #include "Tecnico.h"
 
+#define MAX_ORDENS 30
+
 class OrdemServico {
 private:
     int numero;
     Data data;
-    Tecnico* tecnico;
+    Tecnico tecnico;
     Dispositivo* dispositivo;
 
 public:
     OrdemServico();
-    OrdemServico(int p_numero, Data p_data, Tecnico* p_tecnico, Dispositivo* p_dispositivo);
+    OrdemServico(int p_numero, Data p_data, Tecnico p_tecnico, Dispositivo* p_dispositivo);
     ~OrdemServico();
 
+    int getNumero() const;
+    Data getData() const;
+    Tecnico getTecnico() const;
+    Dispositivo* getDispositivo() const;
+
+    void setNumero(int p_numero);
+    void setData(Data p_data);
+    void setTecnico(Tecnico p_tecnico);
+    void setDispositivo(Dispositivo* p_dispositivo);
+
+    void exibirDados();
 };
 
 

@@ -14,8 +14,8 @@
 
 class Gateway {
 private:
-    string nome;
-    string localizacao;
+    string nome{""};
+    string localizacao{""};
     Dispositivo* dispositivos[MAX_DISPOSITIVOS];
     int QtdDispositivos=0;
 

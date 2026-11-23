@@ -7,7 +7,9 @@
 Data::Data() {}
 Data::Data(int p_dia, int p_mes, int p_ano):
     dia(p_dia), mes(p_mes), ano(p_ano) {}
-Data::~Data() {}
+Data::~Data() {
+    //cout<<"DATA DELETADA"<<endl;
+}
 
 int Data::getDia() const {return dia;}
 int Data::getMes() const {return mes;}

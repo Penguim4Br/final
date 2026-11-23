@@ -8,7 +8,8 @@ Gateway::Gateway() {
     //cout << "Gateway criado" << endl;
 }
 
-Gateway::Gateway(string p_nome, string p_localizacao) {
+Gateway::Gateway(string p_nome, string p_localizacao):
+    nome(p_nome),localizacao(p_localizacao) {
     {
         for (int i = 0; i < MAX_DISPOSITIVOS; i++) {
             dispositivos[i] = nullptr;
@@ -62,14 +63,33 @@ bool Gateway::adicionarDispositivo(Dispositivo* p_dispositivo) {
 }
 
 bool Gateway::removerDispositivo(int p_id) {
+    int indice = -1;
     for (int i = 0; i < QtdDispositivos; i++) {
-        if (dispositivos[i]->getId() == p_id) {
-            dispositivos[i] = nullptr;
-            QtdDispositivos--;
-            return true;
+        if (dispositivos[i] != nullptr && dispositivos[i]->getId() == p_id) {
+            indice = i;
         }
     }
-    return false;
+
+    if (indice == -1)
+    {
+        return false;
+    }
+
+    if (dynamic_cast<SensorTemperatura*>(dispositivos[indice]) != nullptr) {
+        contarTemperatura--;
+    } else if(dynamic_cast<SensorCorrente*>(dispositivos[indice]) != nullptr) {
+        contarCorrente--;
+    } else {
+        contarAtuador--;
+    }
+
+    for (int i = indice; i < QtdDispositivos - 1; i++) {
+        dispositivos[i] = dispositivos[i + 1];
+    }
+
+    dispositivos[QtdDispositivos - 1] = nullptr;
+    QtdDispositivos--;
+    return true;
 }
 
 void Gateway::exibirDados() {

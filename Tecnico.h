@@ -24,7 +24,7 @@ public:
     string getMatricula() const;
     void setMatricula(string p_matricula);
 
-    void exibirTecnico();
+    void exibirDados();
 };
 
 
