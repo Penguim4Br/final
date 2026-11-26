@@ -19,7 +19,9 @@ SensorCorrente::~SensorCorrente() {
 }
 
 void SensorCorrente::exibirDados() {
+    cout << "Sensor de Corrente" << endl;
     Dispositivo::exibirDados();
+    //cout <<"----------------------" << endl;
 }
 
 float SensorCorrente::getFaixaMedicao() const {return faixaMedicao;}

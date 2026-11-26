@@ -6,7 +6,8 @@
 #include "Dispositivo.h"
 #include "Gateway.h"
 #include "OrdemServico.h"
-#include "Relatorio.h"
+#include "RelatorioDiagnostico.h"
+#include "SistemaManutencao.h"
 
 void limparTela()
 {
@@ -26,6 +27,7 @@ void pausarTela()
 
 int main()
 {
+
     Gateway gateway("SUBESTACAO-NORTE","Zona Industrial, Itajai/SC");
 
     Dispositivo* dispositivo[] = {
@@ -51,29 +53,26 @@ int main()
     Tecnico tec2("Matue", "IFSC-0032");
     Tecnico tec3("Bruna", "IFSC-0105");
 
-/*
-    gateway.exibirDados();
-    gateway.getDispositivo(14)->setAtivoOn();
-    gateway.removerDispositivo(3);
-    gateway.exibirDados();
+    SistemaManutencao sistema;
+    sistema.registrarOrdem(OrdemServico{
+        1,
+        Data{26,11,2026},
+        tec1,
+        dispositivo[2]
+    });
+    //gateway.getDispositivo(1)->setAtivoOn();
 
-    OrdemServico ordens[MAX_ORDENS];
-    OrdemServico norma(1, Data{1,4,2026}, tec1, dispositivo[2]);
-    norma.getTecnico().exibirDados();
-    norma.exibirDados();
-    */
-    gateway.getDispositivo(1)->setAtivoOn();
-
-    Relatorio relatorio;
+    RelatorioDiagnostico relatorio;
 
     int opcao = -1;
 
-    while (opcao != 0)
+    do
     {
         limparTela();
         cout << "=== SISTEMA DE GERENCIAMENTO IoT ===" << endl;
         cout << "1. Exibir dados do Gateway" << endl;
         cout << "2. Gerar Relatorio de Diagnostico" << endl;
+        cout << "3. Exibir Sistema de Ordens" << endl;
         cout << "0. Sair" << endl;
         cout << "Escolha uma opcao: ";
         cin >> opcao;
@@ -94,6 +93,12 @@ int main()
                 pausarTela();
                 break;
             }
+            case 3:
+            {
+                sistema.listarOrdens(gateway);
+                pausarTela();
+                break;
+            }
             case 0:
             {
                 cout << "Encerrando o sistema..." << endl;
@@ -106,7 +111,7 @@ int main()
                 break;
             }
         }
-    }
+    } while(opcao != 0);
 
     return 0;
 }

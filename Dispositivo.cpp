@@ -33,6 +33,6 @@ string Dispositivo::getLocalizacao() const {return localizacao;}
 void Dispositivo::setId(int p_id) {id = p_id;}
 void Dispositivo::setLocalizacao(string p_localizacao) {localizacao = p_localizacao;}
 
-bool Dispositivo::getAtivo() const {return ativo;}
+bool Dispositivo::isAtivo() const {return ativo;}
 void Dispositivo::setAtivoOn() {ativo = true;}
 void Dispositivo::setAtivoOff() {ativo = false;}

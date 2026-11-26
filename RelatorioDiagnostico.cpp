@@ -2,12 +2,12 @@
 // Created by Adriel on 26/11/2026.
 //
 
-#include "Relatorio.h"
+#include "RelatorioDiagnostico.h"
 
-Relatorio::Relatorio() {}
-Relatorio::~Relatorio() {}
+RelatorioDiagnostico::RelatorioDiagnostico() {}
+RelatorioDiagnostico::~RelatorioDiagnostico() {}
 
-void Relatorio::gerar(Gateway &p_gateway) {
+void RelatorioDiagnostico::gerar(Gateway &p_gateway) {
     int totalAtivos = 0;
     int totalInativos = 0;
 
@@ -15,7 +15,7 @@ void Relatorio::gerar(Gateway &p_gateway) {
         Dispositivo *dispositivo = p_gateway.getDispositivo(i);
 
         if (dispositivo != nullptr) {
-            if (dispositivo->getAtivo())
+            if (dispositivo->isAtivo())
             {
                 totalAtivos++;
             }

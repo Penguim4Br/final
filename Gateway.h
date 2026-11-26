@@ -28,13 +28,12 @@ public:
     Gateway(string p_nome, string p_localizacao);
     ~Gateway();
 
+    Dispositivo* getDispositivo(int p_indice) const;
+    Dispositivo* buscarDispositivo(int id) const;
     bool adicionarDispositivo(Dispositivo* p_dispositivo);
-
-    Dispositivo* getDispositivo(int id) const;
-
-
-
+    void editarDispositivo(int p_id);
     bool removerDispositivo(int p_id);
+
     void exibirDados();
 
     string getNome() const;
@@ -48,7 +47,7 @@ public:
     int getContarCorrente() const;
     int getContarAtuador() const;
 
-    void editarDispositivo(int p_id);
+
 };
 
 

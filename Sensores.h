@@ -7,15 +7,17 @@
 
 #include "Dispositivo.h"
 
-#define CELSIUS "ºC"
-#define FAHRENHEIT "ºF"
-#define LIMITE_PADRAO 90
+#define CELSIUS "C"
+#define FAHRENHEIT "F"
+#define LIMITE_PADRAO_C 75
+#define LIMITE_PADRAO_F 178
+
 
 class SensorTemperatura: public Dispositivo
 {
 private:
     string unidade{CELSIUS};
-    float limiteAlerta{LIMITE_PADRAO};
+    float limiteAlerta{LIMITE_PADRAO_C};
     float temperatura{0};
 
 public:
@@ -28,6 +30,11 @@ public:
 
     float getLimiteAlerta() const;
     void setLimiteAlerta(float p_limite);
+
+    float getTemperatura() const;
+    void setTemperatura(float p_temperatura);
+
+    void converterUnidade();
 
     void exibirDados() override;
 };

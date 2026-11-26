@@ -18,5 +18,7 @@ add_executable(final main.cpp
         OrdemServico.h
         Data.cpp
         Data.h
-        Relatorio.cpp
-        Relatorio.h)
+        RelatorioDiagnostico.cpp
+        RelatorioDiagnostico.h
+        SistemaManutencao.cpp
+        SistemaManutencao.h)

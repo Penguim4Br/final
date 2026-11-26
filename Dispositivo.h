@@ -27,7 +27,7 @@ public:
     string getLocalizacao() const;
     void setLocalizacao(string p_localizacao);
 
-    bool getAtivo() const;
+    bool isAtivo() const;
     void setAtivoOn();
     void setAtivoOff();
 };

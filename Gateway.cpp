@@ -4,6 +4,8 @@
 
 #include "Gateway.h"
 
+
+
 Gateway::Gateway() {
     //cout << "Gateway criado" << endl;
 }
@@ -26,9 +28,16 @@ Gateway::~Gateway() {
     //cout << "Gateway Destruido" << endl;
 }
 
-Dispositivo* Gateway::getDispositivo(int id) const {
+Dispositivo* Gateway::getDispositivo(int p_indice) const {
+    if (p_indice >= 0 && p_indice <= QtdDispositivos) {
+        return dispositivos[p_indice];
+    }
+    return nullptr;
+}
+
+Dispositivo* Gateway::buscarDispositivo(int p_id) const {
     for (int i = 0; i < QtdDispositivos; i++) {
-        if (dispositivos[i]->getId() == id) {
+        if (dispositivos[i]->getId() == p_id) {
             return dispositivos[i];
         }
     }

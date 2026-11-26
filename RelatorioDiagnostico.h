@@ -7,10 +7,10 @@
 #include "Gateway.h"
 
 
-class Relatorio {
+class RelatorioDiagnostico {
     public:
-    Relatorio();
-    ~Relatorio();
+    RelatorioDiagnostico();
+    ~RelatorioDiagnostico();
     void gerar(Gateway &p_gateway);
 };
 

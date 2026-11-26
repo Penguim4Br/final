@@ -20,7 +20,9 @@ Atuador::~Atuador() {
 }
 
 void Atuador::exibirDados() {
+    cout << "Atuador" << endl;
     Dispositivo::exibirDados();
+    //cout <<"----------------------" << endl;
 }
 
 float Atuador::getPotencia() const {return potencia;}
