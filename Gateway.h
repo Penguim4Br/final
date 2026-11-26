@@ -47,6 +47,8 @@ public:
     int getContarTemperatura() const;
     int getContarCorrente() const;
     int getContarAtuador() const;
+
+    void editarDispositivo(int p_id);
 };
 
 
