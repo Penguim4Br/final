@@ -10,9 +10,9 @@ using namespace std;
 
 class Data {
 private:
-    int dia{};
-    int mes{};
-    int ano{};
+    int dia;
+    int mes;
+    int ano;
 
 public:
     Data();

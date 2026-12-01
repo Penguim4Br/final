@@ -6,12 +6,16 @@
 #include "Sensores.h"
 
 Atuador::Atuador() {
+    ligado = true;
+    potencia = 10;
     //cout << "Atuador "<< id <<"  criado" << endl;
 }
 
 Atuador::Atuador(int p_id, string p_localizacao):
     Dispositivo(p_id,p_localizacao)
 {
+    ligado = true;
+    potencia = 10;
     //cout << "Atuador "<< id <<" criado" << endl;
 }
 

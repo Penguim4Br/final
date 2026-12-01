@@ -18,5 +18,5 @@ string Tecnico::getMatricula() const {return matricula;}
 void Tecnico::setMatricula(string p_matricula) {matricula = p_matricula;}
 
 void Tecnico::exibirDados() {
-    cout<<"Nome: "<<nome<<" Matricula: "<<matricula<<endl;
+    cout<<"Nome: "<<nome<<"\tMatricula: "<<matricula<<endl;
 }

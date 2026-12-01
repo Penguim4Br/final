@@ -16,9 +16,9 @@
 class SensorTemperatura: public Dispositivo
 {
 private:
-    string unidade{CELSIUS};
-    float limiteAlerta{LIMITE_PADRAO_C};
-    float temperatura{0};
+    string unidade;
+    float limiteAlerta;
+    float temperatura;
 
 public:
     SensorTemperatura();
@@ -42,8 +42,8 @@ public:
 class SensorCorrente: public Dispositivo
 {
 private:
-    float faixaMedicao{0};
-    bool correnteAlt{false};
+    float faixaMedicao;
+    bool correnteAlt;
 
 public:
     SensorCorrente();
@@ -62,13 +62,12 @@ public:
 class Atuador: public Dispositivo
 {
 private:
-    bool ligado{true};
-    float potencia{0};
+    bool ligado;
+    float potencia;
 
 public:
     Atuador();
     Atuador(int p_id, string p_localizacao);
-    Atuador(float p_potencia);
     ~Atuador();
 
     float getPotencia() const;

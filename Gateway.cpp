@@ -7,15 +7,26 @@
 
 
 Gateway::Gateway() {
+    nome = "";
+    localizacao = "";
+    QtdDispositivos = 0;
+    contarTemperatura = 0;
+    contarCorrente = 0;
+    contarAtuador = 0;
+    for (int i = 0; i < MAX_DISPOSITIVOS; i++) {
+        dispositivos[i] = nullptr;
+    }
     //cout << "Gateway criado" << endl;
 }
 
 Gateway::Gateway(string p_nome, string p_localizacao):
     nome(p_nome),localizacao(p_localizacao) {
-    {
-        for (int i = 0; i < MAX_DISPOSITIVOS; i++) {
-            dispositivos[i] = nullptr;
-        }
+    QtdDispositivos = 0;
+    contarTemperatura = 0;
+    contarCorrente = 0;
+    contarAtuador = 0;
+    for (int i = 0; i < MAX_DISPOSITIVOS; i++) {
+        dispositivos[i] = nullptr;
     }
     //cout << "Gateway criado" << endl;
 }
@@ -69,6 +80,7 @@ bool Gateway::adicionarDispositivo(Dispositivo* p_dispositivo) {
         contarAtuador++;
         return true;
     }
+    return false;
 }
 
 bool Gateway::removerDispositivo(int p_id) {
@@ -96,7 +108,7 @@ bool Gateway::removerDispositivo(int p_id) {
         dispositivos[i] = dispositivos[i + 1];
     }
 
-    dispositivos[QtdDispositivos - 1] = nullptr;
+    dispositivos[QtdDispositivos-1] = nullptr;
     QtdDispositivos--;
     return true;
 }
@@ -110,10 +122,28 @@ void Gateway::exibirDados() {
 
         for (int i = 0; i < QtdDispositivos; i++)
         {
-            if (dispositivos[i] != nullptr)
+            if (dynamic_cast<SensorTemperatura*>(dispositivos[i]) != nullptr)
             {
-                dispositivos[i]->exibirDados();
+                cout << "Sensor de Temperatura" << endl;
             }
+            else if(dynamic_cast<SensorCorrente*>(dispositivos[i]) != nullptr)
+            {
+                cout << "Sensor de Corrente" << endl;
+            }
+            else if(dynamic_cast<Atuador*>(dispositivos[i]) != nullptr)
+            {
+                cout << "Atuador" << endl;
+            }
+
+                cout << "ID: " << dispositivos[i]->getId()
+                << "\tLocalizacao: " << dispositivos[i]->getLocalizacao();
+
+            if (dispositivos[i]->isAtivo()) {
+                cout << "\tAtivo: true" << endl;
+            } else {
+                cout << "\tAtivo: false" << endl;
+            }
+            cout <<"\n"<< endl;
         }
 
         cout << "================================================================" << endl;
@@ -129,4 +159,3 @@ int Gateway::getQtdDispositivos() const {return QtdDispositivos;}
 int Gateway::getContarTemperatura() const {return contarTemperatura;}
 int Gateway::getContarCorrente() const {return contarCorrente;}
 int Gateway::getContarAtuador() const {return contarAtuador;}
-

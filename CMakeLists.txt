@@ -21,4 +21,6 @@ add_executable(final main.cpp
         RelatorioDiagnostico.cpp
         RelatorioDiagnostico.h
         SistemaManutencao.cpp
-        SistemaManutencao.h)
+        SistemaManutencao.h
+        MenuSistema.cpp
+        MenuSistema.h)

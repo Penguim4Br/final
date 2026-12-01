@@ -5,113 +5,56 @@
 
 #include "Dispositivo.h"
 #include "Gateway.h"
+#include "MenuSistema.h"
 #include "OrdemServico.h"
-#include "RelatorioDiagnostico.h"
 #include "SistemaManutencao.h"
-
-void limparTela()
-{
-#ifdef _WIN32
-    system("cls");
-#else
-    system("clear");
-#endif
-}
-
-void pausarTela()
-{
-    cout << endl << "Pressione ENTER para continuar...";
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
-    cin.get();
-}
 
 int main()
 {
 
-    Gateway gateway("SUBESTACAO-NORTE","Zona Industrial, Itajai/SC");
+    Gateway gateway("SUBESTACAO-NORTE", "Zona Industrial, Itajai/SC");
 
     Dispositivo* dispositivo[] = {
-        new SensorTemperatura(01,"Sala 1"),
-        new SensorTemperatura(02,"Sala 1"),
-        new SensorTemperatura(03,"Sala 2"),
-        new SensorTemperatura(04,"Sala 3"),
+        new SensorTemperatura(1, "Sala 1"),
+        new SensorTemperatura(2, "Sala 1"),
+        new SensorTemperatura(3, "Sala 2"),
+        new SensorTemperatura(4, "Sala 3"),
 
-        new SensorCorrente(11,"Sala 1"),
-        new SensorCorrente(12,"Sala 2"),
-        new SensorCorrente(13,"Sala 3"),
-        new SensorCorrente(14,"Sala 4"),
+        new SensorCorrente(11, "Sala 1"),
+        new SensorCorrente(12, "Sala 2"),
+        new SensorCorrente(13, "Sala 3"),
+        new SensorCorrente(14, "Sala 4"),
 
-        new Atuador(21,"Sala 3"),
-        new Atuador(22,"Sala 4")
+        new Atuador(21, "Sala 3"),
+        new Atuador(22, "Sala 4")
     };
 
-    for (int i=0;i<size(dispositivo);i++) {
+    int tamanho = sizeof(dispositivo) / sizeof(dispositivo[0]);
+
+    for (int i = 0; i < tamanho; i++)
+    {
         gateway.adicionarDispositivo(dispositivo[i]);
     }
 
-    Tecnico tec1("Juan", "IFSC-0001");
-    Tecnico tec2("Matue", "IFSC-0032");
-    Tecnico tec3("Bruna", "IFSC-0105");
+    Tecnico *tec1 = new Tecnico("Juan", "IFSC-0001");
+    Tecnico *tec2 = new Tecnico("Matue", "IFSC-0032");
+    Tecnico *tec3 = new Tecnico("Bruna", "IFSC-0105");
 
     SistemaManutencao sistema;
-    sistema.registrarOrdem(OrdemServico{
-        1,
-        Data{26,11,2026},
-        tec1,
-        dispositivo[2]
-    });
-    //gateway.getDispositivo(1)->setAtivoOn();
+    sistema.adicionarTecnico(tec1);
+    sistema.adicionarTecnico(tec2);
+    sistema.adicionarTecnico(tec3);
 
-    RelatorioDiagnostico relatorio;
+    sistema.registrarOrdem(Data{26, 11, 2026}, tec1, dispositivo[2]);
+    sistema.registrarOrdem(Data{26, 11, 2026}, tec1, dispositivo[3]);
+    sistema.registrarOrdem(Data{24, 11, 2026}, tec2, dispositivo[5]);
+    sistema.registrarOrdem(new OrdemServico{Data{1, 10, 2026}, tec3, dispositivo[8]});
 
-    int opcao = -1;
 
-    do
-    {
-        limparTela();
-        cout << "=== SISTEMA DE GERENCIAMENTO IoT ===" << endl;
-        cout << "1. Exibir dados do Gateway" << endl;
-        cout << "2. Gerar Relatorio de Diagnostico" << endl;
-        cout << "3. Exibir Sistema de Ordens" << endl;
-        cout << "0. Sair" << endl;
-        cout << "Escolha uma opcao: ";
-        cin >> opcao;
+    MenuSistema menu(&gateway, &sistema);
+    menu.executar();
 
-        limparTela();
-
-        switch (opcao)
-        {
-            case 1:
-            {
-                gateway.exibirDados();
-                pausarTela();
-                break;
-            }
-            case 2:
-            {
-                relatorio.gerar(gateway);
-                pausarTela();
-                break;
-            }
-            case 3:
-            {
-                sistema.listarOrdens(gateway);
-                pausarTela();
-                break;
-            }
-            case 0:
-            {
-                cout << "Encerrando o sistema..." << endl;
-                break;
-            }
-            default:
-            {
-                cout << "Opcao invalida!" << endl;
-                pausarTela();
-                break;
-            }
-        }
-    } while(opcao != 0);
+    return 0;
 
     return 0;
 }

@@ -14,14 +14,14 @@
 
 class Gateway {
 private:
-    string nome{""};
-    string localizacao{""};
+    string nome;
+    string localizacao;
     Dispositivo* dispositivos[MAX_DISPOSITIVOS];
-    int QtdDispositivos=0;
+    int QtdDispositivos;
 
-    int contarTemperatura=0;
-    int contarCorrente=0;
-    int contarAtuador=0;
+    int contarTemperatura;
+    int contarCorrente;
+    int contarAtuador;
 
 public:
     Gateway();

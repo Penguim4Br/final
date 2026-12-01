@@ -13,7 +13,7 @@ class Dispositivo {
 protected:
     int id;
     string localizacao;
-    bool ativo = false;
+    bool ativo;
 
 public:
     Dispositivo();

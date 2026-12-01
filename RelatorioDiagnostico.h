@@ -8,10 +8,10 @@
 
 
 class RelatorioDiagnostico {
-    public:
+public:
     RelatorioDiagnostico();
     ~RelatorioDiagnostico();
-    void gerar(Gateway &p_gateway);
+    void gerar(Gateway* p_gateway);
 };
 
 

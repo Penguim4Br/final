@@ -5,12 +5,16 @@
 #include "Sensores.h"
 
 SensorCorrente::SensorCorrente() {
+    faixaMedicao = 20;
+    correnteAlt = false;
     //cout << "Sensor de Corrente "<< id <<"  criado" << endl;
 }
 
 SensorCorrente::SensorCorrente(int p_id, string p_localizacao):
     Dispositivo(p_id,p_localizacao)
 {
+    faixaMedicao = 20;
+    correnteAlt = false;
     //cout << "Sensor de Corrente "<< id <<" criado" << endl;
 }
 

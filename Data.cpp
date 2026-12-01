@@ -4,7 +4,11 @@
 
 #include "Data.h"
 
-Data::Data() {}
+Data::Data() {
+    dia = 0;
+    mes = 0;
+    ano = 0;
+}
 Data::Data(int p_dia, int p_mes, int p_ano):
     dia(p_dia), mes(p_mes), ano(p_ano) {}
 Data::~Data() {
