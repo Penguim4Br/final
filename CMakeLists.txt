@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 20)
 add_executable(final main.cpp
         Dispositivo.cpp
         Dispositivo.h
-        Sensores.h
+        Atuador.h
         SensorTemperatura.cpp
         SensorCorrente.cpp
         Atuador.cpp
@@ -23,4 +23,6 @@ add_executable(final main.cpp
         SistemaManutencao.cpp
         SistemaManutencao.h
         MenuSistema.cpp
-        MenuSistema.h)
+        MenuSistema.h
+        SensorTemperatura.h
+        SensorCorrente.h)

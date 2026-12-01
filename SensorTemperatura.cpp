@@ -2,7 +2,7 @@
 // Created by Adriel on 20/11/2026.
 //
 
-#include "Sensores.h"
+#include "SensorTemperatura.h"
 #include <cstdlib>
 #include <ctime>
 
@@ -21,6 +21,9 @@ SensorTemperatura::SensorTemperatura(int p_id, string p_localizacao):
     limiteAlerta = LIMITE_PADRAO_C;
     int numero = rand() % 101;
     temperatura = numero;
+    if (numero > limiteAlerta) {
+        ativo = false;
+    }
 }
 
 SensorTemperatura::~SensorTemperatura() {
@@ -34,28 +37,15 @@ void SensorTemperatura::exibirDados() {
     //cout <<"----------------------" << endl;
 }
 
-void SensorTemperatura::converterUnidade() {
-    if (unidade == CELSIUS) {
-        temperatura = (temperatura - 32) * 5/9;
-        limiteAlerta = LIMITE_PADRAO_F;
-        unidade = FAHRENHEIT;
-    }
-    else if (unidade == FAHRENHEIT) {
-        temperatura = (temperatura * 9/5) + 32;
-        limiteAlerta = LIMITE_PADRAO_C;
-        unidade = CELSIUS;
-    }
-}
-
 string SensorTemperatura::getUnidade() const {return unidade;}
 void SensorTemperatura::setUnidade(string p_unidade) {
     if (p_unidade == FAHRENHEIT) {
-        temperatura = (temperatura - 32) * 5/9;
+        temperatura = (temperatura * 9/5) + 32;
         limiteAlerta = LIMITE_PADRAO_F;
         unidade = FAHRENHEIT;
     }
     else if (p_unidade == CELSIUS) {
-        temperatura = (temperatura * 9/5) + 32;
+        temperatura = (temperatura - 32) * 5/9;
         limiteAlerta = LIMITE_PADRAO_C;
         unidade = CELSIUS;
     }

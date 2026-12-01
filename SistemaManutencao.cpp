@@ -4,6 +4,9 @@
 
 #include "SistemaManutencao.h"
 
+#include "SensorCorrente.h"
+#include "SensorTemperatura.h"
+
 
 SistemaManutencao::SistemaManutencao(){
     qtdOrdens = 0;
@@ -22,12 +25,14 @@ SistemaManutencao::~SistemaManutencao(){
     int i=0;
     while(ordens[i]!=nullptr){
         delete ordens[i];
+        ordens[i]=nullptr;
         i++;
     }
 
     i=0;
     while(tecnicos[i]!=nullptr){
         delete tecnicos[i];
+        tecnicos[i] = nullptr;
         i++;
     }
     qtdTecnicos = 0;
@@ -107,13 +112,14 @@ bool SistemaManutencao::fecharOrdem(int p_numero) {
         return false;
     }
 
+    delete ordens[indice];
+
     for (int i = indice; i < qtdOrdens - 1; i++) {
         ordens[i] = ordens[i + 1];
     }
 
-    ordens[qtdOrdens-1] = nullptr;
-    delete ordens[indice];
     qtdOrdens--;
+    ordens[qtdOrdens-1] = nullptr;
     return true;
 }
 
@@ -182,12 +188,16 @@ void SistemaManutencao::listarTecnicos()
     }
 }
 
+int SistemaManutencao::contarSensoresComOrdensAbertas(Gateway *p_gateway) {
+
+}
+
 int SistemaManutencao::contarSensoresTemperaturaComOrdem(Gateway *p_gateway) {
     int total = 0;
     for (int i = 0; i < qtdOrdens; i++) {
         Dispositivo *p_dispositivo = ordens[i]->getDispositivo();
 
-        if (dynamic_cast<SensorTemperatura*>(p_dispositivo) != nullptr) {
+        if (pertenceAoGateway(p_dispositivo,p_gateway) && dynamic_cast<SensorTemperatura*>(p_dispositivo) != nullptr) {
             total++;
         }
     }
@@ -199,7 +209,7 @@ int SistemaManutencao::contarSensoresCorrenteComOrdem(Gateway *p_gateway) {
     for (int i = 0; i < qtdOrdens; i++) {
         Dispositivo *p_dispositivo = ordens[i]->getDispositivo();
 
-        if (dynamic_cast<SensorCorrente*>(p_dispositivo) != nullptr) {
+        if (pertenceAoGateway(p_dispositivo,p_gateway) && dynamic_cast<SensorCorrente*>(p_dispositivo) != nullptr) {
             total++;
         }
     }
@@ -211,7 +221,7 @@ int SistemaManutencao::contarAtuadoresComOrdem(Gateway *p_gateway) {
     for (int i = 0; i < qtdOrdens; i++) {
         Dispositivo *p_dispositivo = ordens[i]->getDispositivo();
 
-        if (dynamic_cast<Atuador*>(p_dispositivo) != nullptr) {
+        if (pertenceAoGateway(p_dispositivo,p_gateway) && dynamic_cast<Atuador*>(p_dispositivo) != nullptr) {
             total++;
         }
     }
@@ -219,9 +229,9 @@ int SistemaManutencao::contarAtuadoresComOrdem(Gateway *p_gateway) {
 }
 
 void SistemaManutencao::listarTecnicosPorTipoDispositivo(int p_tipoDispositivo) {
-    for (int i = 0; i < qtdTecnicos; i++) {
+    for (int i = 0; i < qtdOrdens; i++) {
         Dispositivo *disp = ordens[i]->getDispositivo();
-        
+
         if (disp != nullptr) {
             if (p_tipoDispositivo == 1 && dynamic_cast<SensorTemperatura*> (disp) != nullptr) {
                 tecnicos[i]->exibirDados();
@@ -229,7 +239,7 @@ void SistemaManutencao::listarTecnicosPorTipoDispositivo(int p_tipoDispositivo) 
             else if (p_tipoDispositivo == 2 && dynamic_cast<SensorCorrente*> (disp) != nullptr) {
                 tecnicos[i]->exibirDados();
             }
-            else if (p_tipoDispositivo == 3 && dynamic_cast<SensorCorrente*> (disp) != nullptr) {
+            else if (p_tipoDispositivo == 3 && dynamic_cast<Atuador*> (disp) != nullptr) {
                 tecnicos[i]->exibirDados();
             }
         }
@@ -237,8 +247,8 @@ void SistemaManutencao::listarTecnicosPorTipoDispositivo(int p_tipoDispositivo) 
 }
 
 void SistemaManutencao::listarOrdensPorMatriculaTecnico(string p_matricula) {
-    for (int i = 0; i < qtdTecnicos; i++) {
-        if (tecnicos[i]->getMatricula() == p_matricula) {
+    for (int i = 0; i < qtdOrdens; i++) {
+        if (ordens[i]->getTecnico()->getMatricula() == p_matricula) {
             ordens[i]->exibirDados();
         }
     }

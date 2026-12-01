@@ -3,7 +3,9 @@
 //
 
 #include "OrdemServico.h"
-#include "Sensores.h"
+#include "Atuador.h"
+#include "SensorCorrente.h"
+#include "SensorTemperatura.h"
 
 OrdemServico::OrdemServico() {
     numero = 0;

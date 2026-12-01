@@ -5,8 +5,6 @@
 #ifndef FINAL_MENUSISTEMA_H
 #define FINAL_MENUSISTEMA_H
 
-#define MAX_TECNICOS 20
-
 #include "Gateway.h"
 #include "SistemaManutencao.h"
 #include "Tecnico.h"

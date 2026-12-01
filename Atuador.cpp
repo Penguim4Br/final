@@ -2,8 +2,7 @@
 // Created by Adriel on 20/11/2026.
 //
 
-#include "Dispositivo.h"
-#include "Sensores.h"
+#include "Atuador.h"
 
 Atuador::Atuador() {
     ligado = true;
@@ -25,11 +24,13 @@ Atuador::~Atuador() {
 
 void Atuador::exibirDados() {
     cout << "Atuador" << endl;
+    cout << "Estado: " << (ligado ? "Ligado" : "Desligado") << endl;
+    cout << "Potencia nominal: " << potencia << " W" << endl;
     Dispositivo::exibirDados();
     //cout <<"----------------------" << endl;
 }
 
 float Atuador::getPotencia() const {return potencia;}
 void Atuador::setPotencia(float p_potencia) {potencia = p_potencia;}
-bool Atuador::setLigado(bool p_ligado) {ligado = p_ligado;}
+bool Atuador::setLigado(bool p_ligado) {return ligado = p_ligado;}
 bool Atuador::getLigado() {return ligado;}

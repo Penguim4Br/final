@@ -8,6 +8,8 @@
 #include <limits>
 
 #include "RelatorioDiagnostico.h"
+#include "SensorCorrente.h"
+#include "SensorTemperatura.h"
 
 using namespace std;
 

@@ -4,6 +4,8 @@
 
 #include "Gateway.h"
 
+#include "SensorCorrente.h"
+#include "SensorTemperatura.h"
 
 
 Gateway::Gateway() {
@@ -40,7 +42,7 @@ Gateway::~Gateway() {
 }
 
 Dispositivo* Gateway::getDispositivo(int p_indice) const {
-    if (p_indice >= 0 && p_indice <= QtdDispositivos) {
+    if (p_indice >= 0 && p_indice < QtdDispositivos) {
         return dispositivos[p_indice];
     }
     return nullptr;
@@ -56,7 +58,7 @@ Dispositivo* Gateway::buscarDispositivo(int p_id) const {
 }
 
 bool Gateway::adicionarDispositivo(Dispositivo* p_dispositivo) {
-    if (p_dispositivo == nullptr || QtdDispositivos >= MAX_DISPOSITIVOS) {
+    if (p_dispositivo == nullptr || QtdDispositivos > MAX_DISPOSITIVOS) {
         return false;
     }
 

@@ -30,6 +30,7 @@ public:
 
     void listarOrdens(Gateway* p_gateway);
 
+    int contarSensoresComOrdensAbertas(Gateway* p_gateway);
     int contarSensoresTemperaturaComOrdem(Gateway* p_gateway);
     int contarSensoresCorrenteComOrdem(Gateway* p_gateway);
     int contarAtuadoresComOrdem(Gateway* p_gateway);

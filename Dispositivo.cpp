@@ -5,13 +5,15 @@
 #include "Dispositivo.h"
 
 Dispositivo::Dispositivo() {
-    ativo = false;
+    id = 0;
+    ativo = true;
+    localizacao = "";
     //cout << "Dispositivo "<< id <<" criado" << endl;
 }
 
 Dispositivo::Dispositivo(int p_int, string p_localizacao):
     id(p_int), localizacao(p_localizacao) {
-    ativo = false;
+    ativo = true;
     //cout << "Dispositivo "<< id <<" criado" << endl;
 }
 

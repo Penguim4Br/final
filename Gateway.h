@@ -5,7 +5,7 @@
 #ifndef FINAL_GATEWAY_H
 #define FINAL_GATEWAY_H
 #include "Dispositivo.h"
-#include "Sensores.h"
+#include "Atuador.h"
 
 #define MAX_DISPOSITIVOS 30
 #define MAX_TEMPERATURAS 10
@@ -29,9 +29,8 @@ public:
     ~Gateway();
 
     Dispositivo* getDispositivo(int p_indice) const;
-    Dispositivo* buscarDispositivo(int id) const;
+    Dispositivo* buscarDispositivo(int p_id) const;
     bool adicionarDispositivo(Dispositivo* p_dispositivo);
-    void editarDispositivo(int p_id);
     bool removerDispositivo(int p_id);
 
     void exibirDados();
