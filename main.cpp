@@ -48,7 +48,7 @@ int main()
     sistema.adicionarTecnico(tec3);
 
     sistema.registrarOrdem(Data{26, 11, 2026}, tec1, gateway.buscarDispositivo(2));
-    sistema.registrarOrdem(Data{26, 11, 2026}, tec1, gateway.buscarDispositivo(21));
+    sistema.registrarOrdem(Data{26, 11, 2026}, tec1, gateway.buscarDispositivo(2));
     sistema.registrarOrdem(Data{24, 11, 2026}, tec2, gateway.buscarDispositivo(21));
     sistema.registrarOrdem(new OrdemServico{Data{1, 10, 2026}, tec3, gateway.buscarDispositivo(13)});
 

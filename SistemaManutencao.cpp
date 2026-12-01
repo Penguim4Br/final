@@ -22,20 +22,16 @@ SistemaManutencao::SistemaManutencao(){
     }
 };
 SistemaManutencao::~SistemaManutencao(){
-    int i=0;
-    while(ordens[i]!=nullptr){
+    for (int i = 0; i < qtdOrdens; i++)
+    {
         delete ordens[i];
-        ordens[i]=nullptr;
-        i++;
+        ordens[i] = nullptr;
     }
-
-    i=0;
-    while(tecnicos[i]!=nullptr){
+    for (int i = 0; i < qtdTecnicos; i++)
+    {
         delete tecnicos[i];
         tecnicos[i] = nullptr;
-        i++;
     }
-    qtdTecnicos = 0;
 };
 
 bool SistemaManutencao::pertenceAoGateway(Dispositivo *p_dispositivo, Gateway* p_gateway)
@@ -118,8 +114,8 @@ bool SistemaManutencao::fecharOrdem(int p_numero) {
         ordens[i] = ordens[i + 1];
     }
 
-    qtdOrdens--;
     ordens[qtdOrdens-1] = nullptr;
+    qtdOrdens--;
     return true;
 }
 
@@ -189,7 +185,27 @@ void SistemaManutencao::listarTecnicos()
 }
 
 int SistemaManutencao::contarSensoresComOrdensAbertas(Gateway *p_gateway) {
+    int total = 0;
 
+    for (int i = 0; i < p_gateway->getQtdDispositivos(); i++)
+    {
+        Dispositivo* dispositivo = p_gateway->getDispositivo(i);
+        bool temOrdem = false;
+
+        for (int j = 0; j < qtdOrdens; j++)
+        {
+            if (ordens[j]->getDispositivo() == dispositivo)
+            {
+                temOrdem = true;
+            }
+        }
+
+        if (temOrdem)
+        {
+            total++;
+        }
+    }
+    return total;
 }
 
 int SistemaManutencao::contarSensoresTemperaturaComOrdem(Gateway *p_gateway) {
@@ -234,13 +250,13 @@ void SistemaManutencao::listarTecnicosPorTipoDispositivo(int p_tipoDispositivo) 
 
         if (disp != nullptr) {
             if (p_tipoDispositivo == 1 && dynamic_cast<SensorTemperatura*> (disp) != nullptr) {
-                tecnicos[i]->exibirDados();
+                ordens[i]->getTecnico()->exibirDados();
             }
             else if (p_tipoDispositivo == 2 && dynamic_cast<SensorCorrente*> (disp) != nullptr) {
-                tecnicos[i]->exibirDados();
+                ordens[i]->getTecnico()->exibirDados();
             }
             else if (p_tipoDispositivo == 3 && dynamic_cast<Atuador*> (disp) != nullptr) {
-                tecnicos[i]->exibirDados();
+                ordens[i]->getTecnico()->exibirDados();
             }
         }
     }

@@ -630,7 +630,7 @@ void MenuSistema::menuConsultasRelatorios()
             }
             case 2:
             {
-                int total = sistema->getQtdOrdens();
+                int total = sistema->contarSensoresComOrdensAbertas(gateway);
                 cout << "Total de dispositivos com OS aberta: " << total << endl;
                 pausarTela();
                 break;

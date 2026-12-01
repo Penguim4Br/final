@@ -25,6 +25,7 @@ SensorCorrente::~SensorCorrente() {
 void SensorCorrente::exibirDados() {
     cout << "Sensor de Corrente" << endl;
     cout << "Faixa de Medição: "  << faixaMedicao << endl;
+    cout << "Tipo: " << (correnteAlt ? "Alternada" : "Continua") << endl;
     Dispositivo::exibirDados();
     //cout <<"----------------------" << endl;
 }

@@ -58,25 +58,25 @@ Dispositivo* Gateway::buscarDispositivo(int p_id) const {
 }
 
 bool Gateway::adicionarDispositivo(Dispositivo* p_dispositivo) {
-    if (p_dispositivo == nullptr || QtdDispositivos > MAX_DISPOSITIVOS) {
+    if (p_dispositivo == nullptr || QtdDispositivos >= MAX_DISPOSITIVOS) {
         return false;
     }
 
-    if (dynamic_cast<SensorTemperatura*>(p_dispositivo) != nullptr && contarTemperatura <= MAX_TEMPERATURAS) {
+    if (dynamic_cast<SensorTemperatura*>(p_dispositivo) != nullptr && contarTemperatura < MAX_TEMPERATURAS) {
         dispositivos[QtdDispositivos] = p_dispositivo;
         QtdDispositivos++;
         contarTemperatura++;
         return true;
     }
 
-    if (dynamic_cast<SensorCorrente*>(p_dispositivo) != nullptr && contarCorrente <= MAX_CORRENTE) {
+    if (dynamic_cast<SensorCorrente*>(p_dispositivo) != nullptr && contarCorrente < MAX_CORRENTE) {
         dispositivos[QtdDispositivos] = p_dispositivo;
         QtdDispositivos++;
         contarCorrente++;
         return true;
     }
 
-    if (dynamic_cast<Atuador*>(p_dispositivo) != nullptr && contarAtuador <= MAX_ATUADOR) {
+    if (dynamic_cast<Atuador*>(p_dispositivo) != nullptr && contarAtuador < MAX_ATUADOR) {
         dispositivos[QtdDispositivos] = p_dispositivo;
         QtdDispositivos++;
         contarAtuador++;
