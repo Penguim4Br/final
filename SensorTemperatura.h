@@ -12,9 +12,11 @@
 #define LIMITE_PADRAO_C 75
 #define LIMITE_PADRAO_F 178
 
+// Dispositivo que mede temperatura e controla unidade e limite de alerta.
 class SensorTemperatura: public Dispositivo
 {
 private:
+    // Unidade atual, limite correspondente e leitura medida.
     string unidade;
     float limiteAlerta;
     float temperatura;
@@ -25,6 +27,7 @@ public:
     ~SensorTemperatura();
 
     string getUnidade() const;
+    // Atualiza a unidade e converte a leitura para a escala escolhida.
     void setUnidade(string p_unidade);
 
     float getLimiteAlerta() const;
@@ -33,6 +36,7 @@ public:
     float getTemperatura() const;
     void setTemperatura(float p_temperatura);
 
+    // Acrescenta leitura e unidade aos dados comuns do dispositivo.
     void exibirDados() override;
 };
 

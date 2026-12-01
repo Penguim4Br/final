@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <ctime>
 
+// Valores padrao da escala Celsius para um sensor sem leitura inicial.
 SensorTemperatura::SensorTemperatura() {
     unidade = CELSIUS;
     limiteAlerta = LIMITE_PADRAO_C;
@@ -14,6 +15,7 @@ SensorTemperatura::SensorTemperatura() {
 
 }
 
+// Sorteia uma leitura de exemplo e desativa o sensor se exceder o limite.
 SensorTemperatura::SensorTemperatura(int p_id, string p_localizacao):
     Dispositivo(p_id,p_localizacao)
 {
@@ -30,6 +32,7 @@ SensorTemperatura::~SensorTemperatura() {
     //cout << "Sensor de Temperatura "<< id <<" Destruido" << endl;
 }
 
+// Mostra leitura e unidade antes de imprimir os dados comuns herdados.
 void SensorTemperatura::exibirDados() {
     cout << "Sensor de Temperatura" << endl;
     cout << "Temperatura: " << temperatura << unidade << endl;
@@ -38,6 +41,7 @@ void SensorTemperatura::exibirDados() {
 }
 
 string SensorTemperatura::getUnidade() const {return unidade;}
+// Converte a leitura para a escala pedida e atualiza seu limite de alerta.
 void SensorTemperatura::setUnidade(string p_unidade) {
     if (p_unidade == FAHRENHEIT) {
         temperatura = (temperatura * 9/5) + 32;
@@ -56,4 +60,3 @@ void SensorTemperatura::setLimiteAlerta(float p_limite) {limiteAlerta = p_limite
 
 float SensorTemperatura::getTemperatura() const {return temperatura;}
 void SensorTemperatura::setTemperatura(float p_temperatura) {temperatura = p_temperatura;}
-

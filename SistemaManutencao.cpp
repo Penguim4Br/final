@@ -8,6 +8,7 @@
 #include "SensorTemperatura.h"
 
 
+// Inicializa os vetores e contadores usados para tecnicos e ordens.
 SistemaManutencao::SistemaManutencao(){
     qtdOrdens = 0;
     proximoNumero = 1;
@@ -21,6 +22,7 @@ SistemaManutencao::SistemaManutencao(){
         tecnicos[i] = nullptr;
     }
 };
+// Libera as ordens e os tecnicos que o sistema aceitou cadastrar.
 SistemaManutencao::~SistemaManutencao(){
     for (int i = 0; i < qtdOrdens; i++)
     {
@@ -34,6 +36,7 @@ SistemaManutencao::~SistemaManutencao(){
     }
 };
 
+// Compara o ponteiro do dispositivo com os que estao registrados no gateway.
 bool SistemaManutencao::pertenceAoGateway(Dispositivo *p_dispositivo, Gateway* p_gateway)
 {
     if (p_dispositivo == nullptr)
@@ -56,6 +59,7 @@ int SistemaManutencao::getQtdOrdens() const
     return qtdOrdens;
 }
 
+// Cria uma ordem com o proximo numero disponivel e guarda-a no vetor.
 bool SistemaManutencao::registrarOrdem(Data p_data, Tecnico* p_tecnico, Dispositivo* p_dispositivo)
 {
     if (qtdOrdens >= MAX_ORDENS)
@@ -69,6 +73,7 @@ bool SistemaManutencao::registrarOrdem(Data p_data, Tecnico* p_tecnico, Disposit
     return true;
 }
 
+// Registra uma ordem existente, atribuindo numero se ainda nao tiver um.
 bool SistemaManutencao::registrarOrdem(OrdemServico* p_ordem)
 {
     if (qtdOrdens >= MAX_ORDENS)
@@ -91,6 +96,7 @@ bool SistemaManutencao::registrarOrdem(OrdemServico* p_ordem)
     return true;
 }
 
+// Localiza a ordem pelo numero, libera-a e compacta o vetor apos a remocao.
 bool SistemaManutencao::fecharOrdem(int p_numero) {
     if (p_numero <= 0 || p_numero > proximoNumero) {
         return false;
@@ -119,6 +125,7 @@ bool SistemaManutencao::fecharOrdem(int p_numero) {
     return true;
 }
 
+// Exibe somente ordens cujos dispositivos pertencem ao gateway selecionado.
 void SistemaManutencao::listarOrdens(Gateway* p_gateway) {
     for (int i = 0; i < qtdOrdens; i++) {
         Dispositivo *p_dispispositivo = ordens[i]->getDispositivo();
@@ -136,6 +143,7 @@ int SistemaManutencao::getQtdTecnicos() const
     return qtdTecnicos;
 }
 
+// Armazena o tecnico se houver espaco e a matricula ainda nao estiver cadastrada.
 bool SistemaManutencao::adicionarTecnico(Tecnico *p_tecnico)
 {
     if (p_tecnico == nullptr || qtdTecnicos >= MAX_TECNICOS)
@@ -153,6 +161,7 @@ bool SistemaManutencao::adicionarTecnico(Tecnico *p_tecnico)
     return true;
 }
 
+// Procura um tecnico cadastrado usando a matricula como identificador.
 Tecnico* SistemaManutencao::buscarTecnicoPorMatricula(string p_matricula)
 {
     for (int i = 0; i < qtdTecnicos; i++)
@@ -166,6 +175,7 @@ Tecnico* SistemaManutencao::buscarTecnicoPorMatricula(string p_matricula)
     return nullptr;
 }
 
+// Lista os tecnicos armazenados ou informa quando ainda nao ha cadastros.
 void SistemaManutencao::listarTecnicos()
 {
     if (qtdTecnicos == 0)
@@ -184,6 +194,7 @@ void SistemaManutencao::listarTecnicos()
     }
 }
 
+// Conta dispositivos unicos do gateway que aparecem em pelo menos uma ordem.
 int SistemaManutencao::contarSensoresComOrdensAbertas(Gateway *p_gateway) {
     int total = 0;
 
@@ -208,6 +219,7 @@ int SistemaManutencao::contarSensoresComOrdensAbertas(Gateway *p_gateway) {
     return total;
 }
 
+// Conta ordens associadas a sensores de temperatura deste gateway.
 int SistemaManutencao::contarSensoresTemperaturaComOrdem(Gateway *p_gateway) {
     int total = 0;
     for (int i = 0; i < qtdOrdens; i++) {
@@ -220,6 +232,7 @@ int SistemaManutencao::contarSensoresTemperaturaComOrdem(Gateway *p_gateway) {
     return total;
 }
 
+// Conta ordens associadas a sensores de corrente deste gateway.
 int SistemaManutencao::contarSensoresCorrenteComOrdem(Gateway *p_gateway) {
     int total = 0;
     for (int i = 0; i < qtdOrdens; i++) {
@@ -232,6 +245,7 @@ int SistemaManutencao::contarSensoresCorrenteComOrdem(Gateway *p_gateway) {
     return total;
 }
 
+// Conta ordens associadas a atuadores deste gateway.
 int SistemaManutencao::contarAtuadoresComOrdem(Gateway *p_gateway) {
     int total = 0;
     for (int i = 0; i < qtdOrdens; i++) {
@@ -244,6 +258,7 @@ int SistemaManutencao::contarAtuadoresComOrdem(Gateway *p_gateway) {
     return total;
 }
 
+// Lista o tecnico responsavel por cada ordem do tipo de dispositivo escolhido.
 void SistemaManutencao::listarTecnicosPorTipoDispositivo(int p_tipoDispositivo) {
     for (int i = 0; i < qtdOrdens; i++) {
         Dispositivo *disp = ordens[i]->getDispositivo();
@@ -262,10 +277,29 @@ void SistemaManutencao::listarTecnicosPorTipoDispositivo(int p_tipoDispositivo) 
     }
 }
 
+// Exibe todas as ordens cujo tecnico responsavel tem a matricula informada.
 void SistemaManutencao::listarOrdensPorMatriculaTecnico(string p_matricula) {
     for (int i = 0; i < qtdOrdens; i++) {
         if (ordens[i]->getTecnico()->getMatricula() == p_matricula) {
             ordens[i]->exibirDados();
         }
     }
+}
+
+bool SistemaManutencao::possuiOrdemAbertaParaDispositivo(Dispositivo *p_dispositivo)
+{
+    if (p_dispositivo == nullptr)
+    {
+        return false;
+    }
+
+    for (int i = 0; i < qtdOrdens; i++)
+    {
+        if (ordens[i] != nullptr && ordens[i]->getDispositivo() == p_dispositivo)
+        {
+            return true;
+        }
+    }
+
+    return false;
 }

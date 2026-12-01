@@ -10,14 +10,17 @@
 
 #define MAX_ORDENS 30
 
+// Representa uma manutencao aberta para um dispositivo e seu responsavel.
 class OrdemServico {
 private:
+    // Numero identificador, data de abertura e referencias associadas.
     int numero;
     Data data;
     Tecnico* tecnico;
     Dispositivo* dispositivo;
 
 public:
+    // Permite criar uma ordem sem numero ou com numero ja definido.
     OrdemServico();
     OrdemServico(Data p_data, Tecnico* p_tecnico, Dispositivo* p_dispositivo);
     OrdemServico(int p_numero,Data p_data, Tecnico* p_tecnico, Dispositivo* p_dispositivo);
@@ -33,6 +36,7 @@ public:
     void setTecnico(Tecnico* p_tecnico);
     void setDispositivo(Dispositivo* p_dispositivo);
 
+    // Exibe a ordem, o tecnico responsavel e o dispositivo atendido.
     void exibirDados();
 };
 

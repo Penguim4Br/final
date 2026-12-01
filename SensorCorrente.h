@@ -6,9 +6,11 @@
 #define FINAL_SENSORCORRENTE_H
 #include "Dispositivo.h"
 
+// Dispositivo que representa um sensor de corrente alternada ou continua.
 class SensorCorrente: public Dispositivo
 {
 private:
+    // Faixa de medicao e tipo de corrente monitorada.
     float faixaMedicao;
     bool correnteAlt;
 
@@ -23,6 +25,7 @@ public:
     bool setCorrenteAlt(bool p_corrente);
     bool getCorrenteAlt();
 
+    // Acrescenta as caracteristicas eletricas aos dados comuns.
     void exibirDados() override;
 };
 

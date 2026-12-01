@@ -7,16 +7,19 @@
 #include "SensorCorrente.h"
 #include "SensorTemperatura.h"
 
+// Ordem sem numero definido; o sistema pode atribuir um ao registra-la.
 OrdemServico::OrdemServico() {
     numero = 0;
 }
 
+// Cria uma ordem com dados associados, deixando o numero para o sistema.
 OrdemServico::OrdemServico(Data p_data, Tecnico* p_tecnico, Dispositivo* p_dispositivo):
     data(p_data), tecnico(p_tecnico), dispositivo(p_dispositivo)
 {
     numero = 0;
 }
 
+// Cria uma ordem completa quando o numero ja foi definido pelo chamador.
 OrdemServico::OrdemServico(int p_numero, Data p_data, Tecnico* p_tecnico, Dispositivo* p_dispositivo):
     numero(p_numero),data(p_data), tecnico(p_tecnico), dispositivo(p_dispositivo)
 {}
@@ -33,6 +36,7 @@ void OrdemServico::setData(Data p_data) {data = p_data;}
 void OrdemServico::setTecnico(Tecnico* p_tecnico) {tecnico = p_tecnico;}
 void OrdemServico::setDispositivo(Dispositivo *p_dispositivo) {dispositivo = p_dispositivo;}
 
+// Exibe os dados da ordem e identifica o tipo concreto do dispositivo.
 void OrdemServico::exibirDados() {
     cout << "Ordem de Servico #" << numero
          << " | Data de Abertura: " << data.getData() << endl;

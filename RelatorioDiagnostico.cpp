@@ -7,10 +7,12 @@
 RelatorioDiagnostico::RelatorioDiagnostico() {}
 RelatorioDiagnostico::~RelatorioDiagnostico() {}
 
+// Consolida o estado dos dispositivos e imprime os dados do gateway.
 void RelatorioDiagnostico::gerar(Gateway* p_gateway) {
     int totalAtivos = 0;
     int totalInativos = 0;
 
+    // Primeiro percorre os equipamentos para somar ativos e inativos.
     for (int i = 0; i < p_gateway->getQtdDispositivos(); i++) {
         Dispositivo *dispositivo = p_gateway->getDispositivo(i);
 
@@ -40,6 +42,7 @@ void RelatorioDiagnostico::gerar(Gateway* p_gateway) {
     cout << "----------------------------------------------------------------" << endl;
     cout << "Detalhamento polimorfico dos dispositivos:" << endl;
 
+    // Depois usa exibicao virtual para detalhar cada tipo de dispositivo.
     for (int i = 0; i < p_gateway->getQtdDispositivos(); i++)
     {
         Dispositivo *dispositivo = p_gateway->getDispositivo(i);

@@ -1,3 +1,4 @@
+# Configura o padrao de C++ e os arquivos que formam o executavel.
 cmake_minimum_required(VERSION 4.4)
 project(final)
 

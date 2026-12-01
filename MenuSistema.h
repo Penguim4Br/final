@@ -9,31 +9,32 @@
 #include "SistemaManutencao.h"
 #include "Tecnico.h"
 
+// Apresenta a interface textual e encaminha operacoes aos objetos do sistema.
 class MenuSistema
 {
 private:
+    // Dependencias gerenciadas fora do menu e usadas nos fluxos interativos.
     Gateway *gateway;
     SistemaManutencao *sistema;
 
 
-    // Utilitarios de tela e leitura segura
+    // Utilitarios de apresentacao e leitura validada pelo tipo esperado.
     void limparTela();
     void pausarTela();
     int lerInteiro(string p_mensagem);
     float lerFloat(string p_mensagem);
     string lerTexto(string p_mensagem);
 
-    // Buscas auxiliares para selecao no menu
-    Dispositivo* buscarDispositivoPorId(int p_id);
+    // Localiza os objetos escolhidos pelo usuario.
     Tecnico* buscarTecnicoPorMatricula(string p_matricula);
 
-    // Submenus modulares (faceis de expandir)
+    // Submenus agrupam as operacoes por area do sistema.
     void menuDispositivos();
     void menuTecnicos();
     void menuOrdensServico();
     void menuConsultasRelatorios();
 
-    // Fluxos de cadastro e solicitacao
+    // Fluxos interativos que coletam dados e solicitam operacoes.
     void fluxoCadastrarDispositivo();
     void fluxoAlterarStatusDispositivo();
     void fluxoCadastrarTecnico();
@@ -41,8 +42,11 @@ private:
     void fluxoAbrirOrdemServico();
     void fluxoFecharOrdemServico();
     void fluxoEditarDispositivo();
+    void fluxoRemoverDispositivo();
+    void listarDispositivosResumido();
 
 public:
+    // Recebe referencias para os objetos que o menu usa, sem assumir sua posse.
     MenuSistema(Gateway *p_gateway, SistemaManutencao *p_sistema);
     ~MenuSistema();
 

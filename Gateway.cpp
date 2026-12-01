@@ -8,6 +8,7 @@
 #include "SensorTemperatura.h"
 
 
+// Prepara um gateway vazio e inicializa todos os espacos do vetor.
 Gateway::Gateway() {
     nome = "";
     localizacao = "";
@@ -21,6 +22,7 @@ Gateway::Gateway() {
     //cout << "Gateway criado" << endl;
 }
 
+// Cria um gateway identificado e prepara sua colecao para receber equipamentos.
 Gateway::Gateway(string p_nome, string p_localizacao):
     nome(p_nome),localizacao(p_localizacao) {
     QtdDispositivos = 0;
@@ -33,6 +35,7 @@ Gateway::Gateway(string p_nome, string p_localizacao):
     //cout << "Gateway criado" << endl;
 }
 
+// Libera os dispositivos que continuam registrados no gateway.
 Gateway::~Gateway() {
     for (int i = 0; i < QtdDispositivos; i++) {
         delete dispositivos[i];
@@ -41,6 +44,7 @@ Gateway::~Gateway() {
     //cout << "Gateway Destruido" << endl;
 }
 
+// Retorna o dispositivo da posicao apenas se o indice estiver ocupado.
 Dispositivo* Gateway::getDispositivo(int p_indice) const {
     if (p_indice >= 0 && p_indice < QtdDispositivos) {
         return dispositivos[p_indice];
@@ -48,6 +52,7 @@ Dispositivo* Gateway::getDispositivo(int p_indice) const {
     return nullptr;
 }
 
+// Percorre a colecao e devolve o equipamento com o identificador solicitado.
 Dispositivo* Gateway::buscarDispositivo(int p_id) const {
     for (int i = 0; i < QtdDispositivos; i++) {
         if (dispositivos[i]->getId() == p_id) {
@@ -57,6 +62,7 @@ Dispositivo* Gateway::buscarDispositivo(int p_id) const {
     return nullptr;
 }
 
+// Valida a capacidade geral e por categoria antes de guardar o ponteiro.
 bool Gateway::adicionarDispositivo(Dispositivo* p_dispositivo) {
     if (p_dispositivo == nullptr || QtdDispositivos >= MAX_DISPOSITIVOS) {
         return false;
@@ -85,6 +91,7 @@ bool Gateway::adicionarDispositivo(Dispositivo* p_dispositivo) {
     return false;
 }
 
+// Remove o equipamento da colecao e ajusta contadores e posicoes restantes.
 bool Gateway::removerDispositivo(int p_id) {
     int indice = -1;
     for (int i = 0; i < QtdDispositivos; i++) {
@@ -115,6 +122,7 @@ bool Gateway::removerDispositivo(int p_id) {
     return true;
 }
 
+// Exibe identificacao, capacidade ocupada e detalhes de cada equipamento.
 void Gateway::exibirDados() {
     {
         cout << "================================================================" << endl;

@@ -13,6 +13,7 @@
 
 using namespace std;
 
+// Guarda as referencias aos objetos que atendem as operacoes do menu.
 MenuSistema::MenuSistema(Gateway *p_gateway, SistemaManutencao *p_sistema)
 {
     gateway = p_gateway;
@@ -21,6 +22,7 @@ MenuSistema::MenuSistema(Gateway *p_gateway, SistemaManutencao *p_sistema)
 
 MenuSistema::~MenuSistema() {}
 
+// Usa o comando de limpeza correspondente ao sistema operacional atual.
 void MenuSistema::limparTela()
 {
 #ifdef _WIN32
@@ -30,12 +32,14 @@ void MenuSistema::limparTela()
 #endif
 }
 
+// Aguarda ENTER para que o usuario consiga ler o resultado antes de continuar.
 void MenuSistema::pausarTela()
 {
     cout << endl << "Pressione ENTER para continuar...";
     cin.get();
 }
 
+// Repete a leitura ate receber um inteiro e limpa o restante da linha.
 int MenuSistema::lerInteiro(string p_mensagem)
 {
     int valor = 0;
@@ -47,6 +51,7 @@ int MenuSistema::lerInteiro(string p_mensagem)
 
         if (cin.fail())
         {
+            // Recupera o fluxo de entrada para permitir uma nova tentativa.
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Entrada invalida! Digite um numero inteiro." << endl;
@@ -59,6 +64,7 @@ int MenuSistema::lerInteiro(string p_mensagem)
     }
 }
 
+// Repete a leitura ate receber um valor numerico decimal valido.
 float MenuSistema::lerFloat(string p_mensagem)
 {
     float valor = 0.0;
@@ -70,6 +76,7 @@ float MenuSistema::lerFloat(string p_mensagem)
 
         if (cin.fail())
         {
+            // Remove a entrada invalida antes de apresentar o prompt novamente.
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Entrada invalida! Digite um valor numerico." << endl;
@@ -82,6 +89,7 @@ float MenuSistema::lerFloat(string p_mensagem)
     }
 }
 
+// Le uma linha inteira, permitindo que o texto contenha espacos.
 string MenuSistema::lerTexto(string p_mensagem)
 {
     string texto;
@@ -90,11 +98,13 @@ string MenuSistema::lerTexto(string p_mensagem)
     return texto;
 }
 
+// Encaminha o cadastro de tecnico para o componente que gerencia os registros.
 bool MenuSistema::adicionarTecnico(Tecnico *p_tecnico)
 {
     sistema->adicionarTecnico(p_tecnico);
 }
 
+// Encaminha a busca de tecnico pela matricula ao sistema de manutencao.
 Tecnico* MenuSistema::buscarTecnicoPorMatricula(string p_matricula)
 {
     sistema->buscarTecnicoPorMatricula(p_matricula);
@@ -103,6 +113,7 @@ Tecnico* MenuSistema::buscarTecnicoPorMatricula(string p_matricula)
 // ============================================================================
 // MENU PRINCIPAL
 // ============================================================================
+// Mantem o menu principal ativo e direciona a opcao escolhida ao submenu.
 void MenuSistema::executar()
 {
     int opcao = -1;
@@ -163,6 +174,7 @@ void MenuSistema::executar()
 // ============================================================================
 // SUBMENU 1: DISPOSITIVOS
 // ============================================================================
+// Apresenta as operacoes disponiveis para os equipamentos do gateway.
 void MenuSistema::menuDispositivos()
 {
     int opcao = -1;
@@ -175,6 +187,7 @@ void MenuSistema::menuDispositivos()
         cout << "2. Cadastrar novo dispositivo" << endl;
         cout << "3. Ativar / Desativar dispositivo" << endl;
         cout << "4. Editar dispositivo (unidade, potencia, corrente, local)" << endl;
+        cout << "5. Remover dispositivo" << endl;
         cout << "0. Voltar ao menu principal" << endl;
         cout << "------------------------------" << endl;
 
@@ -207,6 +220,12 @@ void MenuSistema::menuDispositivos()
                 pausarTela();
                 break;
             }
+            case 5:
+            {
+                fluxoRemoverDispositivo();
+                pausarTela();
+                break;
+            }
             case 0:
             {
                 break;
@@ -221,6 +240,7 @@ void MenuSistema::menuDispositivos()
     } while (opcao != 0);
 }
 
+// Coleta os dados, cria a subclasse adequada e tenta registra-la no gateway.
 void MenuSistema::fluxoCadastrarDispositivo()
 {
     cout << "=== CADASTRAR NOVO DISPOSITIVO ===" << endl;
@@ -245,6 +265,7 @@ void MenuSistema::fluxoCadastrarDispositivo()
 
     Dispositivo *novoDisp = nullptr;
 
+    // O tipo escolhido determina qual classe concreta sera instanciada.
     switch (tipo) {
         case 1:
         {
@@ -267,6 +288,7 @@ void MenuSistema::fluxoCadastrarDispositivo()
         }
     }
 
+    // Em caso de falha o gateway nao guardou o ponteiro, entao ele e liberado.
     if (gateway->adicionarDispositivo(novoDisp))
     {
         cout << "Dispositivo cadastrado com sucesso no Gateway!" << endl;
@@ -278,9 +300,11 @@ void MenuSistema::fluxoCadastrarDispositivo()
     }
 }
 
+// Localiza um dispositivo e altera seu estado para ligado ou desligado.
 void MenuSistema::fluxoAlterarStatusDispositivo()
 {
     cout << "=== ALTERAR STATUS DO DISPOSITIVO ===" << endl;
+    listarDispositivosResumido();
     int p_id = lerInteiro("Informe o ID do dispositivo: ");
     Dispositivo *disp = gateway->buscarDispositivo(p_id);
 
@@ -310,9 +334,11 @@ void MenuSistema::fluxoAlterarStatusDispositivo()
     }
 }
 
+// Exibe os campos editaveis conforme o tipo concreto do dispositivo.
 void MenuSistema::fluxoEditarDispositivo()
 {
     cout << "=== EDITAR DISPOSITIVO ===" << endl;
+    listarDispositivosResumido();
     int id = lerInteiro("Informe o ID do dispositivo: ");
     Dispositivo *disp = gateway->buscarDispositivo(id);
 
@@ -326,6 +352,7 @@ void MenuSistema::fluxoEditarDispositivo()
     disp->exibirDados();
     cout << "--------------------------------" << endl;
 
+    // dynamic_cast permite oferecer apenas as opcoes validas para cada classe.
     SensorTemperatura *sensorTemp = dynamic_cast<SensorTemperatura*>(disp);
     SensorCorrente *sensorCorr = dynamic_cast<SensorCorrente*>(disp);
     Atuador *atuador = dynamic_cast<Atuador*>(disp);
@@ -412,9 +439,57 @@ void MenuSistema::fluxoEditarDispositivo()
     }
 }
 
+void MenuSistema::fluxoRemoverDispositivo() {
+    cout << "=== REMOVER DISPOSITIVO ===" << endl;
+    listarDispositivosResumido();
+    if (gateway == nullptr || gateway->getQtdDispositivos() == 0)
+    {
+        cout << "Nao ha dispositivos cadastrados para remover." << endl;
+        return;
+    }
+
+    int p_id = lerInteiro("Informe o ID do dispositivo para remover: ");
+    Dispositivo *disp = gateway->buscarDispositivo(p_id);
+
+    if (disp == nullptr)
+    {
+        cout << "Dispositivo nao encontrado neste Gateway." << endl;
+        return;
+    }
+
+    // [INTEGRACAO] Boa pratica em C++: impedir remocao se houver OS aberta para este ponteiro
+    if (sistema->possuiOrdemAbertaParaDispositivo(disp))
+    {
+         cout << "Nao e possivel remover: existe uma Ordem de Servico aberta para este dispositivo!" << endl;
+         return;
+    }
+
+    cout << endl << "Dispositivo selecionado:" << endl;
+    disp->exibirDados();
+    cout << "---------------------------" << endl;
+
+    int confirmacao = lerInteiro("Tem certeza que deseja remover este dispositivo? (1-Sim / 0-Nao): ");
+
+    if (confirmacao != 1)
+    {
+        cout << "Remocao cancelada." << endl;
+        return;
+    }
+
+    if (gateway->removerDispositivo(p_id))
+    {
+        cout << "Dispositivo removido com sucesso!" << endl;
+    }
+    else
+    {
+        cout << "Erro ao remover o dispositivo." << endl;
+    }
+}
+
 // ============================================================================
 // SUBMENU 2: TECNICOS
 // ============================================================================
+// Apresenta as operacoes de consulta e cadastro dos tecnicos.
 void MenuSistema::menuTecnicos()
 {
     int opcao = -1;
@@ -459,12 +534,14 @@ void MenuSistema::menuTecnicos()
     } while (opcao != 0);
 }
 
+// Delega ao sistema a exibicao dos tecnicos cadastrados.
 void MenuSistema::fluxoListarTecnicos()
 {
     cout << "=== TECNICOS CADASTRADOS ===" << endl;
     sistema->listarTecnicos();
 }
 
+// Valida a matricula e cadastra o novo tecnico se houver capacidade.
 void MenuSistema::fluxoCadastrarTecnico()
 {
     cout << "=== CADASTRAR NOVO TECNICO ===" << endl;
@@ -479,6 +556,7 @@ void MenuSistema::fluxoCadastrarTecnico()
 
     Tecnico *novoTec = new Tecnico(nome, matricula);
 
+    // O sistema assume o ponteiro ao aceitar; se recusar, o menu o libera.
     if (sistema->adicionarTecnico(novoTec))
     {
         cout << "Tecnico cadastrado com sucesso!" << endl;
@@ -493,6 +571,7 @@ void MenuSistema::fluxoCadastrarTecnico()
 // ============================================================================
 // SUBMENU 3: ORDENS DE SERVICO
 // ============================================================================
+// Reune listagem, abertura e encerramento de ordens de servico.
 void MenuSistema::menuOrdensServico()
 {
     int opcao = -1;
@@ -544,6 +623,7 @@ void MenuSistema::menuOrdensServico()
     } while (opcao != 0);
 }
 
+// Solicita tecnico, dispositivo e data antes de pedir a criacao da ordem.
 void MenuSistema::fluxoAbrirOrdemServico()
 {
     cout << "=== ABRIR NOVA ORDEM DE SERVICO ===" << endl;
@@ -581,9 +661,11 @@ void MenuSistema::fluxoAbrirOrdemServico()
     }
 }
 
+// Solicita o numero da ordem e informa se o sistema conseguiu encerra-la.
 void MenuSistema::fluxoFecharOrdemServico()
 {
     cout << "=== FECHAR ORDEM DE SERVICO ===" << endl;
+    sistema->listarOrdens(gateway);
     int numero = lerInteiro("Informe o numero da Ordem de Servico: ");
 
 
@@ -600,6 +682,7 @@ void MenuSistema::fluxoFecharOrdemServico()
 // ============================================================================
 // SUBMENU 4: CONSULTAS E RELATORIOS
 // ============================================================================
+// Executa relatorios e consultas oferecidos pelo sistema de manutencao.
 void MenuSistema::menuConsultasRelatorios()
 {
     int opcao = -1;
@@ -670,4 +753,47 @@ void MenuSistema::menuConsultasRelatorios()
             }
         }
     } while (opcao != 0);
+}
+
+void MenuSistema::listarDispositivosResumido()
+{
+    cout << "--- Dispositivos no Gateway ---" << endl;
+
+    if (gateway == nullptr || gateway->getQtdDispositivos() == 0)
+    {
+        cout << "Nenhum dispositivo cadastrado." << endl;
+        cout << "-------------------------------" << endl;
+        return;
+    }
+
+    for (int i = 0; i < gateway->getQtdDispositivos(); i++)
+    {
+        Dispositivo *disp = gateway->getDispositivo(i);
+
+        if (disp != nullptr)
+        {
+            string tipo = "Dispositivo";
+
+            if (dynamic_cast<SensorTemperatura*>(disp) != nullptr)
+            {
+                tipo = "Sensor Temperatura";
+            }
+            else if (dynamic_cast<SensorCorrente*>(disp) != nullptr)
+            {
+                tipo = "Sensor Corrente";
+            }
+            else if (dynamic_cast<Atuador*>(disp) != nullptr)
+            {
+                tipo = "Atuador";
+            }
+
+            cout << "[ID: " << disp->getId() << "] " << tipo;
+            // [INTEGRACAO] Descomente caso tenha os getters em Dispositivo.h:
+            // cout << " | Local: " << disp->getLocalizacao();
+            // cout << " | Status: " << (disp->getAtivo() ? "ON" : "OFF");
+            cout << endl;
+        }
+    }
+
+    cout << "-------------------------------" << endl;
 }
