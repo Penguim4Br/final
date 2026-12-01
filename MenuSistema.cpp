@@ -486,6 +486,48 @@ void MenuSistema::fluxoRemoverDispositivo() {
     }
 }
 
+void MenuSistema::listarDispositivosResumido()
+{
+    cout << "--- Dispositivos no Gateway ---" << endl;
+
+    if (gateway == nullptr || gateway->getQtdDispositivos() == 0)
+    {
+        cout << "Nenhum dispositivo cadastrado." << endl;
+        cout << "-------------------------------" << endl;
+        return;
+    }
+
+    for (int i = 0; i < gateway->getQtdDispositivos(); i++)
+    {
+        Dispositivo *disp = gateway->getDispositivo(i);
+
+        if (disp != nullptr)
+        {
+            string tipo = "Dispositivo";
+
+            if (dynamic_cast<SensorTemperatura*>(disp) != nullptr)
+            {
+                tipo = "Sensor Temperatura";
+            }
+            else if (dynamic_cast<SensorCorrente*>(disp) != nullptr)
+            {
+                tipo = "Sensor Corrente";
+            }
+            else if (dynamic_cast<Atuador*>(disp) != nullptr)
+            {
+                tipo = "Atuador";
+            }
+
+            cout << "[ID: " << disp->getId() << "] " << tipo;
+            cout << " | Local: " << disp->getLocalizacao();
+            cout << " | Status: " << (disp->isAtivo() ? "ON" : "OFF");
+            cout << endl;
+        }
+    }
+
+    cout << "-------------------------------" << endl;
+}
+
 // ============================================================================
 // SUBMENU 2: TECNICOS
 // ============================================================================
@@ -753,47 +795,4 @@ void MenuSistema::menuConsultasRelatorios()
             }
         }
     } while (opcao != 0);
-}
-
-void MenuSistema::listarDispositivosResumido()
-{
-    cout << "--- Dispositivos no Gateway ---" << endl;
-
-    if (gateway == nullptr || gateway->getQtdDispositivos() == 0)
-    {
-        cout << "Nenhum dispositivo cadastrado." << endl;
-        cout << "-------------------------------" << endl;
-        return;
-    }
-
-    for (int i = 0; i < gateway->getQtdDispositivos(); i++)
-    {
-        Dispositivo *disp = gateway->getDispositivo(i);
-
-        if (disp != nullptr)
-        {
-            string tipo = "Dispositivo";
-
-            if (dynamic_cast<SensorTemperatura*>(disp) != nullptr)
-            {
-                tipo = "Sensor Temperatura";
-            }
-            else if (dynamic_cast<SensorCorrente*>(disp) != nullptr)
-            {
-                tipo = "Sensor Corrente";
-            }
-            else if (dynamic_cast<Atuador*>(disp) != nullptr)
-            {
-                tipo = "Atuador";
-            }
-
-            cout << "[ID: " << disp->getId() << "] " << tipo;
-            // [INTEGRACAO] Descomente caso tenha os getters em Dispositivo.h:
-            // cout << " | Local: " << disp->getLocalizacao();
-            // cout << " | Status: " << (disp->getAtivo() ? "ON" : "OFF");
-            cout << endl;
-        }
-    }
-
-    cout << "-------------------------------" << endl;
 }
